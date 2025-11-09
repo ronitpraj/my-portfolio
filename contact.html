@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>Contact — Ronit Prajapati</title><link rel="stylesheet" href="assets/styles.css"></head><body>
+  <div class="bg-anim small"><div class="blob b1"></div><div class="blob b2"></div></div>
+  <header class="site-header"><div class="container header-grid"><a class="logo" href="index.html"><img src="assets/logo.png" class="logo-img"> Ronit Prajapati</a>
+  <nav class="nav"><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="contact.html" class="active">Contact</a></nav></div></header>
+
+  <main class="page container">
+    <h2>Contact</h2>
+    <p>I'm open to collaborations, freelance work, or full-time opportunities. Reach out!</p>
+    <ul class="contact-list">
+      <li>Email: <a href="mailto:ronitprajapati235@gmail.com">ronitprajapati235@gmail.com</a></li>
+      <li>Phone: 9313340754</li>
+      <li>Location: India</li>
+    </ul>
+    <form class="contact-form" action="#" onsubmit="alert('Thank you — message sent (demo).'); return false;">
+      <label>Name<input type="text" name="name" required></label>
+      <label>Email<input type="email" name="email" required></label>
+      <label>Message<textarea name="message" required></textarea></label>
+      <button class="cta" type="submit">Send Message</button>
+    </form>
+  </main>
+
+  <footer class="site-footer container"><p>© <span id="year4"></span> Ronit Prajapati</p></footer>
+<script>document.getElementById('year4').textContent = new Date().getFullYear();</script>
+</body></html>

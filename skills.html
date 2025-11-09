@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skills — Ronit Prajapati</title>
+  <link rel="stylesheet" href="assets/styles.css"> <!-- Existing CSS link -->
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #0a1a2f;
+      color: #fff;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 50px;
+      font-size: 2.5rem;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 30px;
+    }
+
+    .skill-card {
+      background: linear-gradient(145deg, #1c2b4a, #0f1830);
+      border-radius: 20px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.6), 0 0 20px #00f0ff70;
+      padding: 25px 20px;
+      text-align: center;
+      transform-style: preserve-3d;
+      transition: transform 0.3s, box-shadow 0.3s;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .skill-card:hover {
+      transform: rotateY(15deg) rotateX(10deg) scale(1.05);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.7), 0 0 40px #00f0ff;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+
+    .skill-name {
+      font-size: 1.2rem;
+      margin-bottom: 15px;
+      font-weight: bold;
+    }
+
+    .skill-bar {
+      background: #1a1a1a;
+      border-radius: 10px;
+      overflow: hidden;
+      height: 12px;
+    }
+
+    .skill-level {
+      height: 100%;
+      background: linear-gradient(90deg, #00f0ff, #00bfff);
+      width: 0;
+      border-radius: 10px;
+      transition: width 1s ease-in-out;
+    }
+
+    a.back-link {
+      display: block;
+      text-align: center;
+      margin-top: 50px;
+      color: #00f0ff;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    a.back-link:hover {
+      color: #00bfff;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>My Skills</h1>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-name">JavaScript</div>
+        <div class="skill-bar"><div class="skill-level" style="width: 80%;"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-name">Python</div>
+        <div class="skill-bar"><div class="skill-level" style="width: 70%;"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-name">Java</div>
+        <div class="skill-bar"><div class="skill-level" style="width: 90%;"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-name">HTML/CSS</div>
+        <div class="skill-bar"><div class="skill-level" style="width: 85%;"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-name">Database</div>
+        <div class="skill-bar"><div class="skill-level" style="width: 75%;"></div></div>
+      </div>
+    </div>
+
+    <a href="index.html" class="back-link">← Back to Home</a>
+  </div>
+
+  <script>
+    // Animate skill bars on load
+    window.addEventListener('load', () => {
+      document.querySelectorAll('.skill-level').forEach(bar => {
+        let width = bar.style.width;
+        bar.style.width = '0';
+        setTimeout(() => bar.style.width = width, 100);
+      });
+    });
+  </script>
+</body>
+</html>

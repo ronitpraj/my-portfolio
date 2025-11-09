@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ronit Prajapati — Web Developer</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div class="bg-anim">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-grid">
+      <a class="logo" href="index.html"><img src="assets/logo.png" alt="RP" class="logo-img"> Ronit Prajapati</a>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="skills.html">Skills</a> <!-- New Skills link added -->
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="hero container">
+    <div class="hero-left">
+      <h1 class="typing">Hi, I’m <span>Ronit Prajapati</span></h1>
+      <p class="lead">Web Developer • HTML | CSS | PHP | Java | Databases</p>
+      <p>Building modern, high-performance web applications with clean design and strong fundamentals.</p>
+      <a class="cta" href="projects.html">View Projects</a>
+    </div>
+
+    <div class="hero-right">
+      <div class="card-3d" id="card">
+        <div class="card-face card-front">
+          <div class="profile-wrap">
+            <img src="assets/profile.png" alt="Ronit" class="profile-img">
+          </div>
+          <h3>Ronit Prajapati</h3>
+          <p>Web Developer</p>
+        </div>
+        <div class="card-face card-back">
+          <h4>Contact</h4>
+          <p>ronitprajapati235@gmail.com</p>
+          <p>9313340754</p>
+        </div>
+      </div>
+      <p class="hint">Move your mouse over the card — click to flip</p>
+    </div>
+  </main>
+
+  <footer class="site-footer container">
+    <p>© <span id="year"></span> Ronit Prajapati</p>
+  </footer>
+
+<script>
+  // Typing effect for headline
+  const txt = "Hi, I’m Ronit Prajapati";
+  const el = document.querySelector('.typing');
+  let i=0;
+  function type(){ if(i<=txt.length){ el.innerHTML = txt.slice(0,i) + '<span class="cursor">|</span>'; i++; setTimeout(type,40);} else { el.innerHTML = txt; } }
+  type();
+
+  // Simple 3D tilt & rotate card
+  const card = document.getElementById('card');
+  card.addEventListener('mousemove', (e) => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const cx = rect.width/2;
+    const cy = rect.height/2;
+    const dx = (x - cx) / cx;
+    const dy = (y - cy) / cy;
+    const rotX = (-dy * 12).toFixed(2);
+    const rotY = (dx * 12).toFixed(2);
+    card.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg) scale(1.04)`;
+  });
+  card.addEventListener('mouseleave', () => { card.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)'; });
+  card.addEventListener('click', () => { card.classList.toggle('flipped'); });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
